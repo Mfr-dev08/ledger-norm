@@ -1,0 +1,20 @@
+{
+  "name": "Example Bank current account",
+  "account": "Assets:Bank:Example-Current",
+  "currency": "PKR",
+  "minor_units": 2,
+  "encoding": "utf-8",
+  "delimiter": ",",
+  "skip_rows": 3,
+  "date_format": "%d/%m/%Y",
+  "decimal_separator": ".",
+  "thousands_separator": ",",
+  "currency_symbols": ["Rs.", "Rs", "PKR"],
+  "columns": {
+    "date": "Transaction Date",
+    "description": "Description",
+    "merchant": "Merchant",
+    "debit": "Debit",
+    "credit": "Credit"
+  }
+}

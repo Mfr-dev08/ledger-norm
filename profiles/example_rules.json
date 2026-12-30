@@ -1,0 +1,66 @@
+{
+  "rules": [
+    {
+      "id": "salary",
+      "priority": 10,
+      "match": { "type": "regex", "field": "description", "value": "\\bsalary\\b" },
+      "direction": "in",
+      "set": { "category": "Salary", "account": "Income:Salary", "tags": ["payroll"] }
+    },
+    {
+      "id": "own-transfers",
+      "priority": 20,
+      "match": { "type": "regex", "field": "description", "value": "\\b(ibft|transfer)\\b.*\\bown account\\b" },
+      "set": { "category": "Transfer", "account": "Assets:Clearing:Transfers", "tags": ["transfer"] }
+    },
+    {
+      "id": "atm",
+      "priority": 30,
+      "match": { "type": "contains", "field": "description", "value": "atm withdrawal" },
+      "direction": "out",
+      "set": { "category": "Cash", "account": "Assets:Cash", "tags": [] }
+    },
+    {
+      "id": "bank-fees",
+      "priority": 40,
+      "match": { "type": "regex", "field": "description", "value": "\\b(service charge|sms alert fee)\\b" },
+      "set": { "category": "Bank fees", "account": "Expenses:Bank-Fees", "tags": [] }
+    },
+    {
+      "id": "electricity",
+      "priority": 50,
+      "match": { "type": "contains", "field": "description", "value": "electricity bill" },
+      "set": { "category": "Utilities", "account": "Expenses:Utilities:Electricity", "tags": ["home"] }
+    },
+    {
+      "id": "mobile",
+      "priority": 50,
+      "match": { "type": "contains", "field": "description", "value": "mobile top-up" },
+      "set": { "category": "Phone", "account": "Expenses:Utilities:Phone", "tags": [] }
+    },
+    {
+      "id": "pharmacy",
+      "priority": 60,
+      "match": { "type": "contains", "field": "merchant", "value": "pharmacy" },
+      "set": { "category": "Health", "account": "Expenses:Health", "tags": [] }
+    },
+    {
+      "id": "groceries",
+      "priority": 60,
+      "match": { "type": "contains", "field": "merchant", "value": "fresh basket" },
+      "set": { "category": "Groceries", "account": "Expenses:Groceries", "tags": ["household"] }
+    },
+    {
+      "id": "coffee",
+      "priority": 60,
+      "match": { "type": "contains", "field": "merchant", "value": "corner cafe" },
+      "set": { "category": "Eating out", "account": "Expenses:Eating-Out", "tags": ["coffee"] }
+    },
+    {
+      "id": "online-store",
+      "priority": 90,
+      "match": { "type": "contains", "field": "merchant", "value": "demo store" },
+      "set": { "category": "Shopping", "account": "Expenses:Shopping", "tags": ["online"] }
+    }
+  ]
+}

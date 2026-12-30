@@ -1,0 +1,36 @@
+# Financial data must never be committed.
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.db-wal
+*.db-shm
+/statements/
+/exports/
+/*.csv
+/*.json
+
+# Secrets
+.env
+.env.*
+
+# Build output. Programs belong on the Releases page.
+build/
+dist/
+*.exe
+*.zip
+*.spec
+*.egg-info/
+
+# Python, temporary, and local files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+.venv-build/
+*.tmp
+*.temp
+*.log
+*-all-files*

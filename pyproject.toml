@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ledger-norm"
+description = "Privacy-first Python tool that turns bank CSV exports into a categorized double-entry ledger, with exact money math and no duplicates"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = []
+dynamic = ["version"]
+
+[project.urls]
+Repository = "https://github.com/Mfr-dev08/ledger-norm"
+
+[project.scripts]
+ledger-norm = "ledger_norm.cli:main"
+
+[tool.setuptools]
+packages = ["ledger_norm"]
+
+[tool.setuptools.dynamic]
+version = { attr = "ledger_norm.__version__" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
